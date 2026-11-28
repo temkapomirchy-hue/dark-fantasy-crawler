@@ -1,0 +1,239 @@
+﻿/* ================================================================
+   Подземелье Теней — карточный данжен-кроулер (оформление)
+   ================================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100vh; }
+body {
+    width: 100%; height: 100vh; margin: 0; overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0c; color: #e0e0e0;
+    display: block; position: relative; touch-action: none;
+}
+
+/* Экраны: весь экран, без прокрутки, один активный */
+.screen {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    display: none; flex-direction: column; align-items: center;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0c 100%);
+}
+.screen.active { display: flex; }
+.screen.hidden { display: none; }
+
+/* ---------- Экран старта ---------- */
+.start-card {
+    text-align: center; padding: 30px;
+    background: rgba(26, 26, 46, 0.9); border: 2px solid #d4af37;
+    border-radius: 16px; box-shadow: 0 0 40px rgba(212, 175, 55, 0.15);
+    backdrop-filter: blur(10px); max-width: 420px; width: 90%;
+}
+.start-card h1 {
+    font-size: 2.6rem; color: #d4af37;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    margin-bottom: 8px; letter-spacing: 2px;
+}
+.start-card .subtitle { font-size: 1.1rem; color: #b0b0c8; margin-bottom: 24px; }
+.start-card .start-record { font-size: 1rem; color: #8b0000; margin-bottom: 28px; }
+.btn-primary {
+    padding: 14px 40px; font-size: 1.1rem; font-weight: 700;
+    color: #0a0a0c; background: #d4af37; border: none; border-radius: 8px;
+    cursor: pointer; box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); transition: all 0.2s;
+}
+.btn-primary:hover { background: #e6c25a; transform: translateY(-2px); box-shadow: 0 0 30px rgba(212, 175, 55, 0.6); }
+.btn-primary:active { transform: translateY(0); }
+
+/* ---------- Игровой экран ---------- */
+#screen-game { justify-content: space-between; padding: 6px 4px 0; }
+
+#screen-start { justify-content: center; }
+
+.game-header {
+    display: flex; gap: 28px; align-items: center; flex-shrink: 0;
+    margin-bottom: 6px; z-index: 6;
+}
+.floor-indicator { font-size: 0.95rem; font-weight: 700; color: #b0b0c8; text-transform: uppercase; letter-spacing: 1.5px; }
+.floor-indicator span { color: #d4af37; }
+.turn-phase { font-size: 1.1rem; font-weight: 800; color: #d4af37; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 10px rgba(212, 175, 55, 0.35); }
+
+/* ---------- Поле боя ---------- */
+.battle-field {
+    position: relative; display: flex; align-items: center;
+    justify-content: space-between; gap: 24px;
+    padding: 10px 12px 8px; width: 100%; max-width: 1080px;
+    flex: 1; min-height: 0; overflow: hidden; z-index: 4;
+}
+
+/* Аватар монстра над полем боя — внутри экрана, не обрезается верхним краем */
+.monster-avatar-wrap {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    z-index: 14; text-align: center; pointer-events: none;
+}
+.enemy-avatar {
+    font-size: 108px; width: 158px; height: 158px; border-radius: 50%;
+    border: 4px solid #5b1a1a;
+    background: radial-gradient(circle at 38% 38%, #5a2e2e, #171212);
+    color: #f4e6dc;
+    box-shadow: 0 0 45px rgba(139, 0, 0, 0.55), inset 0 0 32px rgba(139, 0, 0, 0.25);
+    display: inline-flex; align-items: center; justify-content: center;
+    user-select: none;
+}
+
+/* Панель врага */
+.enemy-panel { display: flex; flex-direction: column; align-items: center; width: 250px; flex-shrink: 0; }
+.enemy-name { font-size: 1.3rem; font-weight: 800; color: #e8e8e8; margin-bottom: 10px; text-shadow: 0 0 14px rgba(139, 0, 0, 0.4); letter-spacing: 0.4px; }
+.enemy-hp-bar { width: 100%; height: 26px; margin-bottom: 7px; position: relative; }
+.hp-track { width: 100%; height: 100%; background: #16161e; border: 1.5px solid #2a2a3a; border-radius: 13px; overflow: hidden; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6); }
+.bar-fill { height: 100%; border-radius: 12px; transition: width 0.55s ease, box-shadow 0.3s ease; display: block; }
+.hp-fill { background: linear-gradient(90deg, #7a0f0f, #c41e1e, #7a0f0f); box-shadow: 0 0 16px rgba(139, 0, 0, 0.55); }
+.enemy-hp-text { font-size: 0.95rem; font-weight: 800; color: #ffb3b3; margin-bottom: 8px; text-shadow: 0 0 8px rgba(139, 0, 0, 0.35); }
+.enemy-description { font-size: 0.78rem; color: #8b8cb0; font-style: italic; max-width: 220px; text-align: center; line-height: 1.35; }
+
+/* Панель игрока */
+.player-panel { display: flex; flex-direction: column; align-items: center; width: 250px; flex-shrink: 0; }
+.player-stats { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.stat-block { display: flex; flex-direction: column; align-items: center; width: 148px; }
+.stat-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #9aa0c8; margin-bottom: 5px; }
+.stat-bar { width: 100%; height: 20px; background: #16161e; border: 1.5px solid #2a2a3a; border-radius: 10px; overflow: hidden; margin-bottom: 5px; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6); }
+.stat-bar.mana-track { height: 20px; }
+.stat-text { font-size: 0.95rem; font-weight: 800; color: #e0e0e0; }
+.stat-value { font-size: 1.25rem; font-weight: 800; color: #e0e0e0; }
+.mana-fill { background: linear-gradient(90deg, #4f46e5, #7c3aed, #4f46e5); box-shadow: 0 0 16px rgba(79, 70, 229, 0.65); }
+.bar-fill.critical { box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.7), 0 0 20px rgba(139, 0, 0, 0.65); filter: brightness(1.15); }
+
+/* ---------- Лог боя ---------- */
+.log-container {
+    width: min(740px, 94%); max-height: min(172px, 22vh); margin: 8px auto 0;
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1.5px solid #2a2a40; border-radius: 10px;
+    background: rgba(12, 12, 18, 0.7); backdrop-filter: blur(8px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65); z-index: 4; flex-shrink: 0;
+}
+.log-header { padding: 7px 14px; font-size: 0.78rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #d4af37; border-bottom: 1px solid #2a2a40; background: rgba(26, 26, 46, 0.55); }
+.log-messages { overflow-y: auto; padding: 8px 12px; font-size: 0.82rem; line-height: 1.5; color: #c8c8d8; max-height: min(140px, 18vh); }
+.log-entry { padding: 1px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+.log-entry:last-child { border-bottom: none; }
+.log-entry.crit { color: #ff7a7a; font-weight: 700; text-shadow: 0 0 8px rgba(139, 0, 0, 0.35); }
+.log-entry.heal { color: #6ee7b7; font-weight: 700; }
+.log-entry.poison { color: #a3e635; font-weight: 700; }
+.log-messages::-webkit-scrollbar { width: 6px; }
+.log-messages::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 3px; }
+.log-messages::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+.log-messages::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+/* ---------- Рука карт (веер внизу экрана) ---------- */
+.hand-area {
+    display: flex; flex-direction: column; align-items: center;
+    flex-shrink: 0; margin: 8px 0 6px; width: 100%; z-index: 11;
+}
+.hand-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; text-align: center; margin-bottom: 6px; color: #b0b0c8; text-shadow: 0 0 10px rgba(0, 0, 0, 0.8); }
+.hand { display: flex; justify-content: center; align-items: flex-end; gap: -34px; padding: 0 20px 18px; width: 100%; }
+.card {
+    position: relative; width: 126px; height: 190px; transform-origin: bottom center;
+    background: linear-gradient(160deg, #181820 0%, #232336 45%, #181820 100%);
+    border: 2.5px solid #252530; border-radius: 14px; display: flex;
+    flex-direction: column; align-items: center; padding: 12px 10px 14px;
+    cursor: pointer; transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    user-select: none; outline: none; box-shadow: 0 7px 20px rgba(0, 0, 0, 0.6);
+}
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 10px; border-radius: 11px 11px 0 0; background: linear-gradient(90deg, #d4af37, #8b0000, #d4af37); opacity: 0.55; }
+.card:hover { transform: rotate(0deg) scale(1.14) translateY(-26px); z-index: 30; }
+.card:not(.disabled):hover { border-color: #e6c25a; box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.4), 0 0 30px rgba(212, 175, 55, 0.55), 0 12px 34px rgba(0, 0, 0, 0.7); }
+.card.disabled:hover { border-color: #a83232; box-shadow: 0 0 0 8px rgba(139, 0, 0, 0.4), 0 0 30px rgba(139, 0, 0, 0.55), 0 12px 34px rgba(0, 0, 0, 0.7); }
+.card:active:not(.disabled) { transform: rotate(0deg) scale(1.04) translateY(-12px); }
+.card.disabled { opacity: 0.55; cursor: not-allowed; border-color: #3e3e3e; pointer-events: none; }
+.card .cost { position: absolute; top: 11px; left: 11px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #9b72e8, #4f46e5); border: 2px solid #c7d2fe; color: #ffffff; font-size: 0.85rem; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 14px rgba(79, 70, 229, 0.75); z-index: 2; }
+.card-name { font-family: 'Georgia', 'Times New Roman', serif; font-size: 0.9rem; font-weight: 700; color: #e8e8d0; text-align: center; margin-top: 10px; line-height: 1.15; letter-spacing: 0.2px; text-shadow: 0 0 10px rgba(0, 0, 0, 0.75); }
+.card-name::before { display: block; font-size: 1.6rem; margin-bottom: 5px; }
+#hand .card:nth-child(1) .card-name::before { content: '💀'; }
+#hand .card:nth-child(2) .card-name::before { content: '⚔️'; }
+#hand .card:nth-child(3) .card-name::before { content: '🛡️'; }
+#hand .card:nth-child(4) .card-name::before { content: '🔥'; }
+#hand .card:nth-child(5) .card-name::before { content: '🧪'; }
+.card-desc { font-size: 0.67rem; color: #a8a8b8; text-align: center; margin-top: 6px; line-height: 1.25; }
+#hand .card:nth-child(1) { transform: rotate(-10deg); }
+#hand .card:nth-child(2) { transform: rotate(-5deg); }
+#hand .card:nth-child(3) { transform: rotate(0deg); }
+#hand .card:nth-child(4) { transform: rotate(5deg); }
+#hand .card:nth-child(5) { transform: rotate(10deg); }
+
+/* ---------- Нижняя панель: колода + кнопка хода (над рукой, не перекрывается) ---------- */
+.bottom-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; max-width: 1080px; padding: 6px 12px 10px; gap: 10px;
+    flex-shrink: 0; z-index: 12;
+}
+.deck-count, .discard-count {
+    font-size: 0.8rem; color: #9aa0c8; background: rgba(26, 26, 46, 0.75);
+    padding: 5px 12px; border-radius: 8px; border: 1px solid #3a3a4a;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+.btn-end-turn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 13px 32px; font-size: 0.95rem; font-weight: 800;
+    color: #e0e0e0; background: linear-gradient(160deg, #2a2a3e, #1a1a2e);
+    border: 1.5px solid #3a3a4a; border-radius: 10px; cursor: pointer;
+    transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); pointer-events: auto;
+}
+.btn-end-turn:hover:not(:disabled) { background: #d4af37; color: #0a0a0c; border-color: #e6c25a; box-shadow: 0 0 24px rgba(212, 175, 55, 0.5); }
+.btn-end-turn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.7); pointer-events: none; }
+
+/* ---------- Экраны награды / поражения / победы ---------- */
+.reward-card, .gameover-card, .victory-card {
+    text-align: center; padding: 40px; background: rgba(26, 26, 46, 0.95);
+    border: 2px solid #d4af37; border-radius: 16px;
+    box-shadow: 0 0 50px rgba(212, 175, 55, 0.2); backdrop-filter: blur(12px);
+    max-width: 480px; width: 90%;
+}
+.reward-card h2, .gameover-card h2, .victory-card h2 {
+    font-size: 2.5rem; margin-bottom: 12px; color: #d4af37;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+.reward-card p, .gameover-card p, .victory-card p {
+    font-size: 1.1rem; color: #b0b0c8; margin-bottom: 32px;
+}
+.reward-options { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.reward-option { width: 140px; background: linear-gradient(145deg, #1a1a2e, #24243a); border: 2px solid #d4af37; border-radius: 12px; padding: 16px; cursor: pointer; transition: all 0.2s; position: relative; }
+.reward-option:hover { transform: translateY(-6px); border-color: #e6c25a; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3); }
+.reward-option h3 { font-size: 1rem; color: #e0e0e0; margin-bottom: 8px; }
+.reward-option p { font-size: 0.75rem; color: #888; line-height: 1.4; }
+.record { font-size: 1rem; color: #8b0000; margin-bottom: 32px; }
+
+/* ---------- Анимации ---------- */
+@keyframes shake { 0% { transform: translate(0, 0); } 25% { transform: translate(-8px, 4px); } 50% { transform: translate(6px, -6px); } 75% { transform: translate(-4px, 8px); } 100% { transform: translate(0, 0); } }
+.screen-shake { animation: shake 0.4s ease; }
+@keyframes slash { 0% { transform: rotate(-45deg) translateX(-20px); opacity: 0; } 50% { opacity: 1; } 100% { transform: rotate(45deg) translateX(20px); opacity: 0; } }
+.slash-effect { position: absolute; width: 60px; height: 6px; background: #d4af37; border-radius: 3px; box-shadow: 0 0 20px #d4af37; animation: slash 0.3s ease; pointer-events: none; z-index: 100; }
+@keyframes fireball { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(300px, -100px) scale(1.5); opacity: 0; } }
+.fireball-effect { position: absolute; width: 24px; height: 24px; background: radial-gradient(circle, #ff6b00, #8b0000); border-radius: 50%; box-shadow: 0 0 20px #ff6b00; animation: fireball 0.6s ease; pointer-events: none; z-index: 100; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); } 70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+.mana-pulse { animation: pulse 1.5s infinite; }
+@keyframes damageFloat { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-40px) scale(1.2); opacity: 0; } }
+.damage-popup { position: absolute; color: #fff; font-weight: 800; font-size: 1.4rem; text-shadow: 2px 2px 0 #000; pointer-events: none; animation: damageFloat 0.8s ease forwards; z-index: 200; }
+.crit-popup { color: #ff4444; font-size: 1.8rem; text-shadow: 2px 2px 0 #8b0000; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 900px) {
+    .battle-field { flex-direction: column; gap: 16px; padding: 16px 12px 10px; }
+    .monster-avatar-wrap { position: static; transform: none; top: auto; left: auto; margin-bottom: 10px; }
+    .enemy-panel, .player-panel { width: auto; }
+    .enemy-avatar { font-size: 74px; width: 110px; height: 110px; }
+}
+@media (max-height: 700px) {
+    .monster-avatar-wrap { top: 6px; }
+    .enemy-avatar { font-size: 80px; width: 124px; height: 124px; }
+    .log-container { max-height: min(110px, 16vh); }
+    .log-messages { max-height: min(90px, 13vh); font-size: 0.76rem; }
+    .card { width: 112px; height: 170px; padding: 10px 8px 12px; }
+    .hand { gap: -30px; padding-bottom: 14px; }
+    .card:hover { transform: rotate(0deg) scale(1.1) translateY(-20px); }
+    .bottom-bar { padding: 4px 10px 8px; }
+}
+@media (max-width: 640px) {
+    .card { width: 104px; height: 156px; }
+    #hand { gap: -28px; }
+    #hand .card { transform: rotate(0deg) !important; }
+    #hand .card:hover { transform: rotate(0deg) scale(1.1) translateY(-18px) !important; }
+    .monster-avatar-wrap { margin-bottom: 8px; }
+    .enemy-avatar { font-size: 60px; width: 92px; height: 92px; }
+}
