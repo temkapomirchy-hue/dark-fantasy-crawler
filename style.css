@@ -237,3 +237,57 @@ body {
     .monster-avatar-wrap { margin-bottom: 8px; }
     .enemy-avatar { font-size: 60px; width: 92px; height: 92px; }
 }
+
+/* ---------- Адаптация под узкие мобильные экраны (до 600px) ---------- */
+@media (max-width: 600px) {
+    html, body { overflow-x: hidden; }
+
+    #screen-game { padding: 4px 2px 0; }
+
+    .game-header { gap: 14px; margin-bottom: 4px; }
+    .floor-indicator { font-size: 0.78rem; }
+    .turn-phase { font-size: 0.9rem; }
+
+    .battle-field { flex-direction: column; gap: 10px; padding: 6px 6px 4px; }
+
+    .monster-avatar-wrap { margin-bottom: 6px; }
+    .enemy-avatar { font-size: 56px; width: 86px; height: 86px; }
+
+    .enemy-panel, .player-panel { width: auto; }
+    .enemy-name { font-size: 1.15rem; margin-bottom: 8px; }
+    .enemy-hp-bar { height: 22px; margin-bottom: 6px; }
+    .enemy-hp-text { font-size: 0.88rem; margin-bottom: 6px; }
+    .enemy-description { font-size: 0.72rem; max-width: 200px; }
+
+    .stat-bar { height: 18px; }
+    .stat-block { width: 126px; }
+    .stat-label { font-size: 0.64rem; margin-bottom: 4px; }
+    .stat-text { font-size: 0.88rem; }
+    .stat-value { font-size: 1.1rem; }
+
+    .log-container { width: min(720px, 96%); max-height: min(120px, 18vh); margin: 5px auto 0; }
+    .log-header { padding: 6px 12px; font-size: 0.72rem; }
+    .log-messages { max-height: min(100px, 15vh); font-size: 0.74rem; padding: 6px 10px; }
+
+    .hand-area { margin: 5px 0 3px; }
+    .hand-label { font-size: 0.7rem; margin-bottom: 4px; }
+    .hand { gap: -22px; padding: 0 10px 12px; width: 100%; }
+    .card { width: 88px; height: 132px; padding: 8px 6px 10px; }
+    .card-name { font-size: 0.8rem; margin-top: 8px; }
+    .card-name::before { font-size: 1.4rem; margin-bottom: 4px; }
+    .card-desc { font-size: 0.59rem; margin-top: 5px; }
+    .cost { width: 26px; height: 26px; font-size: 0.72rem; top: 9px; left: 9px; }
+
+    .bottom-bar { flex-direction: column; gap: 7px; padding: 4px 10px 7px; align-items: stretch; }
+    .deck-count, .discard-count { font-size: 0.72rem; text-align: center; width: 100%; padding: 4px 8px; }
+    .btn-end-turn { width: 100%; padding: 11px 0; font-size: 0.88rem; }
+
+    .reward-card, .gameover-card, .victory-card { padding: 26px 18px; width: 92%; }
+    .reward-card h2, .gameover-card h2, .victory-card h2 { font-size: 2rem; margin-bottom: 10px; }
+    .reward-card p, .gameover-card p, .victory-card p { font-size: 1rem; margin-bottom: 24px; }
+    .reward-options { gap: 14px; }
+    .reward-option { width: 132px; padding: 14px; }
+    .record { font-size: 0.9rem; margin-bottom: 24px; }
+    .btn-primary { padding: 12px 30px; font-size: 1rem; }
+}
+

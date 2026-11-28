@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#0d0d14"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="50%" stop-color="#f5e07a"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Тёмный фон -->
+  <rect width="512" height="512" fill="#0d0d14"/>
+  <circle cx="256" cy="256" r="232" fill="url(#bgGrad)" stroke="#d4af37" stroke-width="10" opacity="0.55"/>
+
+  <!-- Череп вверху -->
+  <g transform="translate(218, 164)">
+    <ellipse cx="38" cy="44" rx="38" ry="48" fill="#242436" stroke="#4a4a5e" stroke-width="4"/>
+    <circle cx="24" cy="34" r="8" fill="#121218"/>
+    <circle cx="52" cy="34" r="8" fill="#121218"/>
+    <path d="M 20 54 Q 38 66 56 54" stroke="#d4af37" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Золотой меч -->
+  <g transform="translate(172, 228) rotate(-22)">
+    <path d="M 0 64 L 24 10 L 44 148 L 20 218 Z" fill="url(#goldGrad)" stroke="#b8860b" stroke-width="4"/>
+    <rect x="-12" y="60" width="64" height="14" fill="url(#goldGrad)" stroke="#b8860b" stroke-width="3"/>
+    <rect x="6" y="218" width="32" height="44" rx="5" fill="#121218" stroke="#d4af37" stroke-width="4"/>
+    <circle cx="22" cy="258" r="11" fill="#d4af37"/>
+  </g>
+
+  <!-- Декоративные блики по углам -->
+  <circle cx="92" cy="92" r="22" fill="#d4af37" opacity="0.28"/>
+  <circle cx="420" cy="420" r="22" fill="#d4af37" opacity="0.28"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "Подземелье Теней",
+  "short_name": "Подземелье",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0d14",
+  "theme_color": "#0d0d14",
+  "lang": "ru",
+  "dir": "ltr",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
